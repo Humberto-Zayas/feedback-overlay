@@ -16,30 +16,42 @@ npm install github:Humberto-Zayas/feedback-overlay
 
 ## Usage
 
-Import and render `FeedbackOverlay` somewhere near the root of your app (e.g. `App.jsx`):
+Mount `FeedbackOverlay` near the root of your app. The simplest setup — works immediately in any environment:
 
-```jsx
-import { FeedbackOverlay } from 'feedback-overlay';
+```tsx
+// main.tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import { FeedbackOverlay } from 'feedback-overlay'
 
-function App() {
-  return (
-    <>
-      <FeedbackOverlay enabled={import.meta.env.DEV || import.meta.env.VITE_FEEDBACK_ENABLED === 'true'} />
-      {/* rest of your app */}
-    </>
-  );
-}
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+    <FeedbackOverlay />
+  </StrictMode>,
+)
 ```
+
+`enabled` defaults to `true`, so `<FeedbackOverlay />` with no props renders the toolbar right away. Press `Cmd+K` / `Ctrl+K` to open it.
 
 ### Environment gating
 
-| Environment | What to do | Result |
+If you only want the overlay in dev/staging and not in production, pass `enabled` explicitly:
+
+```tsx
+<FeedbackOverlay enabled={import.meta.env.DEV || import.meta.env.VITE_FEEDBACK_ENABLED === 'true'} />
+```
+
+| Environment | How to activate | Result |
 |---|---|---|
-| Local dev | Nothing — `import.meta.env.DEV` is `true` automatically | Overlay shows |
-| Staging (Railway, Vercel, etc.) | Set env var `VITE_FEEDBACK_ENABLED=true` in your service settings | Overlay shows |
+| Local dev (`npm run dev`) | No setup needed — `import.meta.env.DEV` is `true` | Overlay shows |
+| Local dev with env var | Create `.env.development` with `VITE_FEEDBACK_ENABLED=true` | Overlay shows |
+| Staging (`vite build`) | Set `VITE_FEEDBACK_ENABLED=true` in your CI/hosting env vars before build | Overlay shows |
+| Staging (local preview) | Create `.env.staging`, run `vite --mode staging` | Overlay shows |
 | Production | Leave `VITE_FEEDBACK_ENABLED` unset | Overlay hidden |
 
-> **Important:** Vite bakes env vars into the bundle at build time. Set `VITE_FEEDBACK_ENABLED=true` before running `npm run build` for your staging deployment, and leave it unset for your production build.
+> **Important:** Vite bakes env vars into the bundle at build time. The `VITE_FEEDBACK_ENABLED` value must be set *before* running `vite build` — it cannot be changed at runtime after the build.
 
 ## Tools
 

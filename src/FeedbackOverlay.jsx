@@ -6,7 +6,7 @@ const INK = '#1C1C22';
 const TERRA = '#B54A2A';
 const CREAM = '#EEEAE3';
 
-export function FeedbackOverlay({ enabled }) {
+export function FeedbackOverlay({ enabled = true }) {
   if (!enabled) return null;
 
   const [feedbackMode, setFeedbackMode] = useState(false);

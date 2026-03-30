@@ -18720,7 +18720,7 @@ function Gt() {
   };
 }
 const Vt = "#1C1C22", qt = "#B54A2A", kt = "#EEEAE3";
-function Qt({ enabled: q }) {
+function Qt({ enabled: q = !0 }) {
   if (!q) return null;
   const [d, st] = yt(!1), [ot, nt] = yt(!1), [ft, lt] = yt(""), u = vt(null), s = vt(null), { canvasElRef: h, activeTool: o, setTool: e, undo: i, redo: t, clearAll: n, saveImage: a, selectedBounds: r, deleteSelected: l } = Gt();
   At(() => {
